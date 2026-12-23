@@ -1,8 +1,10 @@
+<img src="docs/assets/cover.svg" width="100%" alt="Site Prime Prep. Next.js, React, TypeScript." />
+
 # Prime Prep
 
 **Português** · [English](#english)
 
-Site institucional da **Prime Prep**, curso preparatório para concursos militares em São Gabriel/RS, que fundei e que está em pausa. Projetei e desenvolvi o site com Next.js, React e TypeScript.
+Site institucional da **Prime Prep**, curso preparatório para concursos militares em São Gabriel/RS, que cofundei e que está em pausa. Projetei e desenvolvi o site com Next.js, React e TypeScript.
 
 Estático, sem backend e sem formulário. A conversão acontece por WhatsApp e pela DM do Instagram, com a intenção do visitante já declarada na primeira mensagem.
 
@@ -102,7 +104,7 @@ Já resolvido: `/dev/foundation` some sozinho em produção, e o favicon genéri
 
 ## English
 
-Marketing site for **Prime Prep**, a military-exam prep course in São Gabriel, Brazil, which I founded and which is currently on hold. I designed and built it with Next.js, React and TypeScript.
+Marketing site for **Prime Prep**, a military-exam prep course in São Gabriel, Brazil, which I co-founded and which is currently on hold. I designed and built it with Next.js, React and TypeScript.
 
 It is fully static: no backend and no form. Visitors reach the course through WhatsApp or Instagram DMs, with their intent (enrollment, scholarship, question) already written into the first message.
 
