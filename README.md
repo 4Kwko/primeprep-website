@@ -13,6 +13,12 @@ Estático, sem backend e sem formulário. A conversão acontece por WhatsApp e p
 <img src="docs/assets/home-mobile.jpg" width="170" alt="A mesma página inicial em um celular de 390 px, com menu recolhido e os botões empilhados." />
 </p>
 
+## Por que fiz
+
+A Prime Prep precisava de um site que ajudasse quem ainda não sabe a diferença entre EEAR e AFA. Fiz um diagnóstico de quatro perguntas (`/diagnostico`) que indica entre EsPCEx, AFA, EEAR e EFOMM e explica o motivo. As 180 combinações de resposta têm teste.
+
+Usei agentes de IA para programar, com as regras do projeto escritas em [`AGENTS.md`](AGENTS.md).
+
 > **Sobre esta versão pública.** Este repositório é um snapshot do repositório privado de desenvolvimento, publicado em 10/11/2026 sem o histórico de commits. Duas mudanças em relação ao original: o nome e a formação dos outros dois professores foram substituídos pela disciplina que lecionam, e o arquivo de referência do logotipo foi retirado. O site nunca foi publicado em um domínio; as capturas acima são do build de produção rodando localmente.
 
 | Verificação (snapshot, 10/11/2026) | Resultado |
@@ -46,10 +52,10 @@ Abre em `http://localhost:3000`. Copie `.env.example` para `.env.local` se preci
 
 ## Por onde começar a ler
 
-1. **[`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md)** — o mapa. Stack, arquitetura, conversão, estado.
-2. **[`DESIGN.md`](DESIGN.md)** — o sistema visual: tokens, superfícies, profundidade, movimento, e as regras nomeadas.
-3. **[`AGENTS.md`](AGENTS.md)** — as regras invioláveis. Leia antes de tocar em qualquer coisa.
-4. **[`PRODUCT.md`](PRODUCT.md)** — quem é o público e o que o negócio faz.
+1. **[`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md)**: o mapa. Stack, arquitetura, conversão, estado.
+2. **[`DESIGN.md`](DESIGN.md)**: o sistema visual: tokens, superfícies, profundidade, movimento, e as regras nomeadas.
+3. **[`AGENTS.md`](AGENTS.md)**: as regras invioláveis. Leia antes de tocar em qualquer coisa.
+4. **[`PRODUCT.md`](PRODUCT.md)**: quem é o público e o que o negócio faz.
 
 Documentação por fase em [`docs/`](docs/): planejamento, setup e implementação. As **67 decisões numeradas** ficam em [`docs/setup/setup-decisions.md`](docs/setup/setup-decisions.md), cada uma com motivo, verificação e impacto. É o arquivo que responde "por que isto está assim".
 
@@ -73,20 +79,21 @@ Boa parte disso é verificada automaticamente: `npm run check` falha se alguém 
 
 173 testes, em oito arquivos. O que eles cobrem:
 
-- **`diagnostico.test.ts`** — as 180 combinações de resposta do diagnóstico, exaustivas, com invariantes. Nenhum concurso some ou duplica, nada fora da faixa etária é recomendado, todo recomendado tem motivo.
-- **`conversion.test.ts`** — destinos e mensagens. Um `href: null` nunca pode virar link morto.
-- **`invariantes.test.ts`** — as regras do `AGENTS.md` transformadas em verificação.
-- **`paginas-de-erro.test.tsx`** — o contrato das telas de erro.
-- **`seo-e-assets.test.ts`** — dados estruturados sem campo inventado, ícones presentes, cabeçalhos de segurança.
-- **`movimento.test.ts`** — nenhuma animação decide se o conteúdo é visível, movimento reduzido é respeitado, e a folha de impressão desfaz o esconder do reveal (sem ela a página imprimia quase em branco).
-- **`mascaras-da-marca.test.ts`** — o fallback do AVIF, que falha de um jeito visível se sumir, e as marcas que o alto contraste forçado apagaria.
-- **`cores-literais.test.ts`** — os poucos hex escritos fora do CSS não podem divergir dos tokens, e o modo de mais contraste leva o site a AAA sem apagar o degrau tonal errado.
+- **`diagnostico.test.ts`**: as 180 combinações de resposta do diagnóstico, exaustivas, com invariantes. Nenhum concurso some ou duplica, nada fora da faixa etária é recomendado, todo recomendado tem motivo.
+- **`conversion.test.ts`**: destinos e mensagens. Um `href: null` nunca pode virar link morto.
+- **`invariantes.test.ts`**: as regras do `AGENTS.md` transformadas em verificação.
+- **`paginas-de-erro.test.tsx`**: o contrato das telas de erro.
+- **`seo-e-assets.test.ts`**: dados estruturados sem campo inventado, ícones presentes, cabeçalhos de segurança.
+- **`movimento.test.ts`**: nenhuma animação decide se o conteúdo é visível, movimento reduzido é respeitado, e a folha de impressão desfaz o esconder do reveal (sem ela a página imprimia quase em branco).
+- **`mascaras-da-marca.test.ts`**: o fallback do AVIF, que falha de um jeito visível se sumir, e as marcas que o alto contraste forçado apagaria.
+- **`cores-literais.test.ts`**: os poucos hex escritos fora do CSS não podem divergir dos tokens, e o modo de mais contraste leva o site a AAA sem apagar o degrau tonal errado.
 
 **Não há `jsdom`, e é decisão.** Comportamento de interface é verificado medindo o DOM renderizado no navegador de verdade. Foi assim que apareceram os defeitos que importaram: um token de container sombreando a utilidade `w-full` do Tailwind, um trilho `sticky` que nunca grudou porque era item de grade esticado, e uma paralaxe amarrada a um container que não rola. Nenhum apareceria num DOM simulado.
 
 ---
 
-## Antes de publicar
+<details>
+<summary><b>O que falta antes de publicar</b></summary>
 
 Pendências completas em [`docs/implementation/content-pending.md`](docs/implementation/content-pending.md). O que bloqueia:
 
@@ -99,6 +106,8 @@ Pendências completas em [`docs/implementation/content-pending.md`](docs/impleme
 Já resolvido: `/dev/foundation` some sozinho em produção, e o favicon genérico do scaffold saiu.
 
 **Nenhum deploy foi feito**, e nenhuma integração de deploy está conectada.
+
+</details>
 
 ---
 
